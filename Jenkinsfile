@@ -15,11 +15,14 @@ pipeline {
 
     stages {
         stage('Checkout') {
+          steps {
             // ambil source code terbaru dari repo (biasanya otomatis oleh Jenkins)
             checkout scm
+          }
         }
 
         stage('Build Docker Images') {
+          steps {
             // jalankan "docker build" untuk 3 bagian:
             // frontend, expenses-service, categories-service
             sh """
@@ -27,15 +30,19 @@ pipeline {
               docker build -t ${REPO_EXPENSES}:latest ./services/expenses-service
               docker build -t ${REPO_CATEGORIES}:latest ./services/categories-service
             """
+          }
         }
 
         stage('Login to ECR') {
+          steps {
             // autentikasi docker ke AWS ECR
             // (pakai "aws ecr get-login-password" di-pipe ke "docker login")
             sh "aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${ECR_URL_REGISTRY}"
+          }
         }
 
         stage('Push Images') {
+          steps {
             // docker tag + docker push untuk ketiga image ke ECR masing-masing
             sh """
               docker tag ${REPO_FRONTEND}:latest ${ECR_URL_REGISTRY}/${REPO_FRONTEND}:${IMAGE_TAG}
@@ -47,6 +54,7 @@ pipeline {
               docker tag ${REPO_CATEGORIES}:latest ${ECR_URL_REGISTRY}/${REPO_CATEGORIES}:${IMAGE_TAG}
               docker push ${ECR_URL_REGISTRY}/${REPO_CATEGORIES}:${IMAGE_TAG}
             """
+          }
         }
     }
 }
