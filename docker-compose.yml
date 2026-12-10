@@ -1,0 +1,42 @@
+# docker-compose.yml ini untuk development/testing LOKAL saja.
+# Di tahap selanjutnya (deployment ke AWS ECS), tiap service akan
+# dijalankan lewat Task Definition ECS masing-masing, bukan file ini.
+
+services:
+  # ------------------------------------------
+  # categories-service: microservice kategori
+  # ------------------------------------------
+  categories-service:
+    build:
+      context: ./services/categories-service
+    ports:
+      # format "host:container" -> bisa diakses dari browser di localhost:4002
+      - "4002:4002"
+    environment:
+      - PORT=4002
+
+  # ------------------------------------------
+  # expenses-service: microservice pengeluaran
+  # ------------------------------------------
+  expenses-service:
+    build:
+      context: ./services/expenses-service
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+
+  # ------------------------------------------
+  # frontend: React (Vite) di-build lalu di-serve nginx
+  # ------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_EXPENSES_API_URL: http://localhost:4001
+        VITE_CATEGORIES_API_URL: http://localhost:4002
+    ports:
+      - "8080:80"
+    depends_on:
+      - expenses-service
+      - categories-service
