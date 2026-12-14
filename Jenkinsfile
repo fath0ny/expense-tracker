@@ -56,5 +56,16 @@ pipeline {
             """
           }
         }
+
+        stage('Deploy to ECS') {
+          when {
+            branch 'main'
+          }
+          steps {
+            sh "./scripts/deploy-ecs.sh expense-tracker-cluster frontend-service-n6k43cuj ecs/task-def-frontend.json frontend ${ECR_URL_REGISTRY}/${REPO_FRONTEND}:${IMAGE_TAG}"
+            sh "./scripts/deploy-ecs.sh expense-tracker-cluster expenses-service-4xbf10pm ecs/task-def-expenses-service.json expenses-service ${ECR_URL_REGISTRY}/${REPO_EXPENSES}:${IMAGE_TAG}"
+            sh "./scripts/deploy-ecs.sh expense-tracker-cluster categories-service-p7l1vhec ecs/task-def-categories-service.json categories-service ${ECR_URL_REGISTRY}/${REPO_CATEGORIES}:${IMAGE_TAG}"
+          }
+        }
     }
 }
