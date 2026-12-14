@@ -1,0 +1,33 @@
+{
+  "family": "expense-tracker-categories-service",
+  "networkMode": "bridge",
+  "requiresCompatibilities": ["EC2"],
+  "executionRoleArn": "arn:aws:iam::642504869685:role/ecsTaskExecutionRole",
+  "cpu": "128",
+  "memory": "128",
+  "containerDefinitions": [
+    {
+      "name": "categories-service",
+      "image": "642504869685.dkr.ecr.ap-southeast-3.amazonaws.com/categories-service:3-c23d64c",
+      "essential": true,
+      "cpu": 128,
+      "memory": 128,
+      "portMappings": [
+        {
+          "containerPort": 4002,
+          "hostPort": 0,
+          "protocol": "tcp"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/expense-tracker-categories-service",
+          "awslogs-region": "ap-southeast-3",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}
