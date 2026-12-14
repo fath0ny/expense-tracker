@@ -59,7 +59,7 @@ pipeline {
 
         stage('Deploy to ECS') {
           when {
-            branch 'main'
+            branch 'master'
           }
           steps {
             sh "./scripts/deploy-ecs.sh expense-tracker-cluster frontend-service-n6k43cuj ecs/task-def-frontend.json frontend ${ECR_URL_REGISTRY}/${REPO_FRONTEND}:${IMAGE_TAG}"
