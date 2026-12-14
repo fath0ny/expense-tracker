@@ -11,6 +11,7 @@ pipeline {
         REPO_EXPENSES = "expenses-service"
         REPO_CATEGORIES = "categories-service"
         IMAGE_TAG = "${BUILD_NUMBER}-${GIT_COMMIT.take(7)}"
+        ALB_DNS_NAME = "http://expense-tracker-alb-77832374.ap-southeast-3.elb.amazonaws.com"
     }
 
     stages {
@@ -26,7 +27,10 @@ pipeline {
             // jalankan "docker build" untuk 3 bagian:
             // frontend, expenses-service, categories-service
             sh """
-              docker build -t ${REPO_FRONTEND}:latest ./frontend
+              docker build -t ${REPO_FRONTEND}:latest \\
+                --build-arg VITE_EXPENSES_API_URL=${ALB_DNS_NAME} \\
+                --build-arg VITE_CATEGORIES_API_URL=${ALB_DNS_NAME} \\
+                ./frontend
               docker build -t ${REPO_EXPENSES}:latest ./services/expenses-service
               docker build -t ${REPO_CATEGORIES}:latest ./services/categories-service
             """
