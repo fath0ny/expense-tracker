@@ -1,6 +1,21 @@
 #!/bin/bash
 set -e  # langsung berhenti kalau ada command yang gagal (exit code != 0)
 
+# ============================================
+# Script generik untuk deploy 1 service ke ECS.
+# Dipanggil dengan 5 argumen:
+#   $1 = nama cluster ECS
+#   $2 = nama service ECS
+#   $3 = path file task-definition JSON (template, tanpa tag image final)
+#   $4 = nama container di dalam task definition
+#   $5 = URI image lengkap (termasuk tag), misal:
+#        <account_id>.dkr.ecr.<region>.amazonaws.com/expense-tracker-frontend:ab12cd3
+#
+# Contoh pemanggilan:
+#   ./deploy-ecs.sh expense-tracker-cluster frontend-service \
+#       ecs/task-def-frontend.json frontend <image-uri>
+# ============================================
+
 CLUSTER_NAME=$1
 SERVICE_NAME=$2
 TASK_DEF_FILE=$3

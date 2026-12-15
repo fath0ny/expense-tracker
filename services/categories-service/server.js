@@ -1,10 +1,14 @@
 import express from "express";
 import cors from "cors";
 import { categories } from "./data/categories.js";
+import promBundle from "express-prom-bundle";
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+const metricsMiddleware = promBundle({ includeMethod: true, includePath: true });
+app.use(metricsMiddleware);
 
 const PORT = process.env.PORT || 4002;
 

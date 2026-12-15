@@ -1,0 +1,6 @@
+# monitoring/alertmanager.yml (placeholder sementara)
+route:
+  receiver: "default"
+
+receivers:
+  - name: "default"

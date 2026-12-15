@@ -1,6 +1,6 @@
 {
   "family": "expense-tracker-expenses-service",
-  "networkMode": "bridge",
+  "networkMode": "host",
   "requiresCompatibilities": ["EC2"],
   "executionRoleArn": "arn:aws:iam::642504869685:role/ecsTaskExecutionRole",
   "cpu": "128",
@@ -15,7 +15,7 @@
       "portMappings": [
         {
           "containerPort": 4001,
-          "hostPort": 0,
+          "hostPort": 4001,
           "protocol": "tcp"
         }
       ],
