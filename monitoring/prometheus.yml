@@ -1,4 +1,3 @@
-# monitoring/prometheus.yml (placeholder sementara)
 global:
   scrape_interval: 15s
 
@@ -6,3 +5,35 @@ scrape_configs:
   - job_name: "prometheus"
     static_configs:
       - targets: ["localhost:9090"]
+        labels:
+          group: "infra"
+  
+  - job_name: "expenses-service"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["172.31.45.75:4001"]
+        labels:
+          group: "app"
+  
+  - job_name: "categories-service"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["172.31.45.75:4002"]
+        labels:
+          group: "app"
+
+  - job_name: "node-exporter"
+    scrape_interval: 30s
+    static_configs:
+      - targets:
+          - "172.31.45.75:9100"        # ECS container instance
+          - "172.31.6.103:9100"   # Jenkins instance
+        labels:
+          group: "infra"
+
+  - job_name: "cadvisor"
+    scrape_interval: 30s
+    static_configs:
+      - targets: ["172.31.45.75:8080"]
+        labels:
+          group: "infra"
