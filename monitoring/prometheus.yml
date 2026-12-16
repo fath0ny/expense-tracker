@@ -1,6 +1,9 @@
 global:
   scrape_interval: 15s
 
+rule_files:
+  - "alert.rules.yml"
+
 scrape_configs:
   - job_name: "prometheus"
     static_configs:
@@ -37,3 +40,9 @@ scrape_configs:
       - targets: ["172.31.45.75:8080"]
         labels:
           group: "infra"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager:9093

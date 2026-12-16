@@ -1,0 +1,60 @@
+groups:
+  - name: expense-tracker-alerts
+    rules:
+      # ===== Service / Infra availability =====
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.job }} down di {{ $labels.instance }}"
+          description: "Target {{ $labels.instance }} (job={{ $labels.job }}) tidak merespons scrape selama lebih dari 1 menit."
+
+      # ===== Application error rate =====
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_request_duration_seconds_count{job=~"expenses-service|categories-service", status_code=~"5.."}[5m])) by (job)
+          /
+          sum(rate(http_request_duration_seconds_count{job=~"expenses-service|categories-service"}[5m])) by (job)
+          > 0.05
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Error rate tinggi di {{ $labels.job }}"
+          description: "Lebih dari 5% request ke {{ $labels.job }} menghasilkan status 5xx selama 2 menit terakhir."
+
+      # ===== Application latency =====
+      - alert: HighLatencyP95
+        expr: |
+          histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job=~"expenses-service|categories-service"}[5m])) by (le, job))
+          > 1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latency p95 tinggi di {{ $labels.job }}"
+          description: "95% request ke {{ $labels.job }} butuh lebih dari 1 detik untuk direspons."
+
+      # ===== Infrastructure: CPU =====
+      - alert: HighCPUUsage
+        expr: |
+          100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU usage tinggi di {{ $labels.instance }}"
+          description: "CPU usage instance {{ $labels.instance }} sudah di atas 80% selama 5 menit."
+
+      # ===== Infrastructure: Memory =====
+      - alert: HighMemoryUsage
+        expr: |
+          (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Memory usage tinggi di {{ $labels.instance }}"
+          description: "Memory usage instance {{ $labels.instance }} sudah di atas 85% selama 5 menit."
