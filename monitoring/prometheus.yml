@@ -40,3 +40,9 @@ scrape_configs:
       - targets: ["172.31.45.75:8080"]
         labels:
           group: "infra"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager:9093
