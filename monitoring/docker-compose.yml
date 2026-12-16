@@ -49,6 +49,17 @@ services:
     ports:
       - "127.0.0.1:9115:9115"
 
+  cloudwatch_exporter:
+    image: nerdswords/yet-another-cloudwatch-exporter:v0.61.0
+    container_name: cloudwatch_exporter
+    restart: unless-stopped
+    volumes:
+      - ./yace-config.yml:/tmp/config.yml:ro
+    environment:
+      - AWS_REGION=ap-southeast-3
+    ports:
+      - "127.0.0.1:5000:5000"
+
 volumes:
   prometheus_data:
   grafana_data:

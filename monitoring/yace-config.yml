@@ -1,0 +1,20 @@
+apiVersion: v1alpha1
+discovery:
+  jobs:
+    - type: AWS/ApplicationELB
+      regions:
+        - ap-southeast-3
+      period: 300
+      length: 300
+      metrics:
+        - name: RequestCount
+          statistics: [Sum]
+        - name: TargetResponseTime
+          statistics: [Average]
+        - name: HTTPCode_Target_5XX_Count
+          statistics: [Sum]
+        - name: HTTPCode_ELB_5XX_Count
+          statistics: [Sum]
+      searchTags:
+        - key: ""
+          value: ""
