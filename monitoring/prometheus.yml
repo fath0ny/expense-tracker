@@ -41,6 +41,24 @@ scrape_configs:
         labels:
           group: "infra"
 
+  - job_name: "blackbox-alb"
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    scrape_interval: 30s
+    static_configs:
+      - targets:
+          - http://expense-tracker-alb-77832374.ap-southeast-3.elb.amazonaws.com/
+        labels:
+          group: "infra"
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox_exporter:9115
+
 alerting:
   alertmanagers:
     - static_configs:
