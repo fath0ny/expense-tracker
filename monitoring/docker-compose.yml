@@ -54,7 +54,7 @@ services:
     container_name: cloudwatch_exporter
     restart: unless-stopped
     volumes:
-      - ./yace-config.yml:/tmp/config.yml:ro
+      - ./yace-config.yml:/etc/yace/config.yml:ro
     environment:
       - AWS_REGION=ap-southeast-3
     ports:

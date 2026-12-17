@@ -7,13 +7,12 @@ discovery:
         - ap-southeast-3
       period: 300
       length: 300
+      nilToZero: true
       metrics:
         - name: RequestCount
           statistics: [Sum]
         - name: TargetResponseTime
           statistics: [Average]
-        - name: HTTPCode_Target_5XX_Count
-          statistics: [Sum]
         - name: HTTPCode_ELB_5XX_Count
           statistics: [Sum]
       searchTags:
