@@ -1,4 +1,5 @@
 apiVersion: v1alpha1
+debug: true
 discovery:
   jobs:
     - type: AWS/ApplicationELB
@@ -16,5 +17,5 @@ discovery:
         - name: HTTPCode_ELB_5XX_Count
           statistics: [Sum]
       searchTags:
-        - key: ""
-          value: ""
+      - key: Project
+        value: expense-tracker
