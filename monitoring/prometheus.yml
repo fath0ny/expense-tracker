@@ -58,6 +58,13 @@ scrape_configs:
         target_label: instance
       - target_label: __address__
         replacement: blackbox_exporter:9115
+  
+  - job_name: "cloudwatch_alb"
+    scrape_interval: 60s
+    static_configs:
+    - targets: ["cloudwatch_exporter:5000"]
+      labels:
+        groups: "infra"
 
 alerting:
   alertmanagers:

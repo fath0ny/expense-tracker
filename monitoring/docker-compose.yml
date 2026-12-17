@@ -12,6 +12,12 @@ services:
       # "published" ke security group sama sekali, hanya bisa diakses
       # dari dalam instance ini sendiri (termasuk lewat SSM port forward)
       - "127.0.0.1:9090:9090"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.console.libraries=/etc/prometheus/console_libraries"
+      - "--web.console.templates=/etc/prometheus/consoles"
+      - "--storage.tsdb.retention.time=15d"
 
   grafana:
     image: grafana/grafana:11.2.0
@@ -42,6 +48,17 @@ services:
       - ./blackbox.yml:/etc/blackbox_exporter/blackbox.yml:ro
     ports:
       - "127.0.0.1:9115:9115"
+
+  cloudwatch_exporter:
+    image: nerdswords/yet-another-cloudwatch-exporter:v0.61.0
+    container_name: cloudwatch_exporter
+    restart: unless-stopped
+    volumes:
+      - ./yace-config.yml:/tmp/config.yml:ro
+    environment:
+      - AWS_REGION=ap-southeast-3
+    ports:
+      - "127.0.0.1:5000:5000"
 
 volumes:
   prometheus_data:
