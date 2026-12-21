@@ -1,7 +1,5 @@
 # 💸 Expense Tracker — Microservices on AWS ECS
 
-![CI/CD Pipeline](https://github.com/fath0ny/expense-tracker/actions/workflows/placeholder.svg)
-
 Aplikasi expense tracker berbasis **microservices**: frontend React (Vite) yang berkomunikasi dengan dua backend service independen (`expenses-service` dan `categories-service`). Di-deploy ke **AWS ECS (EC2 launch type)** di belakang **Application Load Balancer**, dengan pipeline **CI/CD lewat Jenkins** dan stack **monitoring & observability** penuh (Prometheus, Grafana, Alertmanager).
 
 Kenapa microservices (bukan monolith): untuk mendemonstrasikan arsitektur yang lebih dekat dengan kondisi nyata yaitu dua service backend dengan tanggung jawab berbeda, bisa build, deploy, dan scale secara independen satu sama lain.
